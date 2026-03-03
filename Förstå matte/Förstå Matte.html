@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<title>Förstå Matte</title>
+<style>
+
+    body {
+
+      font-family: Arial, sans-serif;
+
+      background-color: #e6f0ff;
+
+      margin: 0;
+
+      padding: 0;
+
+    }
+
+    header {
+
+      background-color: #0055cc;
+
+      color: white;
+
+      padding: 20px;
+
+      text-align: center;
+
+    }
+
+    nav {
+
+      background-color: #003d99;
+
+      padding: 10px;
+
+      text-align: center;
+
+    }
+
+    nav a {
+
+      color: white;
+
+      margin: 0 15px;
+
+      text-decoration: none;
+
+      font-weight: bold;
+
+    }
+
+    section {
+
+      padding: 20px;
+
+    }
+
+    h2 {
+
+      color: #003366;
+
+    }
+
+    .card {
+
+      background: white;
+
+      border: 1px solid #ccc;
+
+      padding: 15px;
+
+      margin: 10px 0;
+
+      cursor: pointer;
+
+      width: 200px;
+
+      text-align: center;
+
+    }
+
+    .card.flipped {
+
+      background: #cce0ff;
+
+    }
+
+    .quiz, .exercise {
+
+      margin-top: 20px;
+
+      padding: 15px;
+
+      background: white;
+
+      border: 1px solid #ccc;
+
+    }
+
+    .result {
+
+      font-weight: bold;
+
+      color: green;
+
+      margin-top: 10px;
+
+    }
+</style>
+</head>
+<body>
+<header>
+<h1>Förstå Matte</h1>
+<p>Lär dig matte på ett roligt sätt!</p>
+</header>
+<nav>
+<a href="#algebra">Algebra</a>
+<a href="#geometri">Geometri</a>
+<a href="#prioritering">Prioriteringsregler</a>
+<a href="#quiz">Quiz</a>
+<a href="#ovningar">Räkneövningar</a>
+</nav>
+<section id="algebra">
+<h2>Algebra</h2>
+<div class="card" onclick="flipCard(this)">Variabel<br><small>(klicka för svar)</small></div>
+<div class="card" onclick="flipCard(this)">Ekvation<br><small>(klicka för svar)</small></div>
+</section>
+<section id="geometri">
+<h2>Geometri</h2>
+<div class="card" onclick="flipCard(this)">Cirkel<br><small>(klicka för svar)</small></div>
+<div class="card" onclick="flipCard(this)">Triangel<br><small>(klicka för svar)</small></div>
+</section>
+<section id="prioritering">
+<h2>Prioriteringsregler</h2>
+<p>1. Parenteser<br>2. Multiplikation & Division<br>3. Addition & Subtraktion</p>
+</section>
+<section id="quiz">
+<h2>Quiz</h2>
+<div class="quiz">
+<p>Vad är värdet av 3 + 2 × 4?</p>
+<button onclick="checkQuiz(this, 'fel')">20</button>
+<button onclick="checkQuiz(this, 'rätt')">11</button>
+<button onclick="checkQuiz(this, 'fel')">14</button>
+<p class="result"></p>
+</div>
+</section>
+<section id="ovningar">
+<h2>Räkneövningar</h2>
+<div class="exercise">
+<p>Beräkna: 12 ÷ 3 + 5</p>
+<input type="number" id="ex1" placeholder="Ditt svar">
+<button onclick="checkExercise('ex1', 9)">Kontrollera</button>
+<p class="result" id="res1"></p>
+</div>
+<div class="exercise">
+<p>Lös ekvationen: x + 7 = 12</p>
+<input type="number" id="ex2" placeholder="Ditt svar">
+<button onclick="checkExercise('ex2', 5)">Kontrollera</button>
+<p class="result" id="res2"></p>
+</div>
+</section>
+<script>
+
+    // Flash cards
+
+    function flipCard(card) {
+
+      if (!card.classList.contains("flipped")) {
+
+        if (card.innerText.includes("Variabel")) card.innerHTML = "En symbol som kan byta värde";
+
+        if (card.innerText.includes("Ekvation")) card.innerHTML = "En likhet med en eller flera variabler";
+
+        if (card.innerText.includes("Cirkel")) card.innerHTML = "En sluten kurva där alla punkter ligger lika långt från en medelpunkt";
+
+        if (card.innerText.includes("Triangel")) card.innerHTML = "En figur med tre sidor och tre hörn";
+
+        card.classList.add("flipped");
+
+      } else {
+
+        card.classList.remove("flipped");
+
+        card.innerHTML = card.innerText.split("\n")[0] + "<br><small>(klicka för svar)</small>";
+
+      }
+
+    }
+
+    // Quiz
+
+    function checkQuiz(button, status) {
+
+      const result = button.parentElement.querySelector(".result");
+
+      if (status === "rätt") {
+
+        result.innerText = "Rätt svar! 🎉";
+
+        result.style.color = "green";
+
+      } else {
+
+        result.innerText = "Fel, försök igen.";
+
+        result.style.color = "red";
+
+      }
+
+    }
+
+    // Räkneövningar
+
+    function checkExercise(inputId, correctAnswer) {
+
+      const input = document.getElementById(inputId);
+
+      const result = document.getElementById("res" + inputId.slice(-1));
+
+      if (parseInt(input.value) === correctAnswer) {
+
+        result.innerText = "Rätt! ✅";
+
+        result.style.color = "green";
+
+      } else {
+
+        result.innerText = "Fel, försök igen.";
+
+        result.style.color = "red";
+
+      }
+
+    }
+</script>
+</body>
+</html>
+ 

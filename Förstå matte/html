@@ -1,0 +1,21 @@
+<div id="content"></div>
+<button onclick="loadContent('Quiz1')">Quiz</button>
+ <p>Vad är 2x + 3 om x = 4?</p>
+      <button onclick="alert('Rätt!')">11</button>
+      <button onclick="alert('Fel, försök igen')">9</button>
+<div id="content"></div>
+<button onclick="loadContent('Quiz1')">Quiz</button>
+ <p>Vad är 6x + 20 om x = 3?</p>
+      <button onclick="alert('Rätt!')">38</button>
+      <button onclick="alert('Fel, försök igen')">16</button>
+<div id="content"></div>
+<button onclick="loadContent('Quiz1')">Quiz</button>
+<p>Vad är 4x - 4 om x = -1?</p>
+      <button onclick="alert('Rätt!')">-8</button>
+      <button onclick="alert('Fel, försök igen')">23</button>
+   <div id="content"></div>
+<button onclick="loadContent('Quiz1')">Quiz</button>   
+<h2>Räkneövningar 1</h2>
+      <p>Lös 5x = 20</p>
+      <input type="text" placeholder="Svar">
+      <button onclick="alert('Rätt svar: x = 4')">Kolla</button>
